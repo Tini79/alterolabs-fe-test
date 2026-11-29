@@ -78,10 +78,9 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
           >
             <span
               aria-hidden="true"
-              className={`size-2 rounded-full ${inStock ? "bg-success" : "bg-slate"
+              className={`size-2 rounded-full ${inStock ? "bg-green-400" : "bg-slate"
                 }`}
             />
-            <span className="w-2 h-2 rounded bg-green-400"></span>
             {stockLabel}
           </dd>
         </div>
