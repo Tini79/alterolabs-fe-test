@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 
 export function NavLinks() {
   const pathname = usePathname();
-  const isProductsPage = pathname === "/products";
+  const isProductsPage = pathname === "/" || pathname.startsWith("/products");
 
   return (
     <>
       <ul className="flex gap-3">
         <li className="relative">
-          <Link href="/" className="text-sm font-semibold">
+          <Link href="/products" className="text-sm font-semibold">
             Products
           </Link>
           {isProductsPage ? (

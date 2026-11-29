@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SearchBar } from "./search-bar";
 import { NavLinks } from "./nav-links";
 import { MobileMenu } from "./mobile-menu";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 export function SiteHeader() {
   const [onOpenSearchBar, setOnOpenSearchBar] = useState<boolean>(false);
@@ -17,7 +17,9 @@ export function SiteHeader() {
               Shop Demo
             </Link>
             <div className="hidden sm:block">
-              <NavLinks />
+              <Suspense fallback={null}>
+                <NavLinks />
+              </Suspense>
             </div>
           </div>
           <div className="flex items-center gap-2">
