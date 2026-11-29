@@ -35,20 +35,27 @@ export function MobileMenu() {
       </button>
       <div
         id="mobile-navigation"
-        hidden={!isOpen}
-        className="fixed inset-0 z-[60]"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`fixed inset-0 z-60 h-screen ${
+          isOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
       >
         <button
           type="button"
           aria-label="Close menu"
           onClick={() => setIsOpen(false)}
-          className="absolute inset-0 bg-black/40"
+          className={`absolute inset-0 bg-black/40 transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${
+            isOpen ? "opacity-100" : "opacity-0"
+          }`}
         />
         <aside
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="absolute inset-y-0 right-0 h-screen w-80 max-w-[85vw] bg-white p-5 shadow-xl"
+          className={`absolute inset-y-0 right-0 h-screen w-80 max-w-[85vw] bg-white p-5 shadow-xl transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
+            isOpen ? "translate-x-0" : "translate-x-full"
+          }`}
         >
           <div className="flex justify-between items-center">
             <h2 className="block text-sm font-semibold text-obsidian">Shop Demo</h2>
