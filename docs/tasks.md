@@ -2,9 +2,9 @@
 
 ## Overall Progress
 
-**97% Completed**
+**99% Completed**
 
-`█████████░` 97%
+`██████████` 99%
 
 > Progress is calculated from completed checkboxes `[x]` divided by all checkboxes `[x] + [ ]`. Update the progress percentages whenever task statuses change.
 
@@ -402,9 +402,9 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ## 8. README & Submission
 
-**Progress: 88%**
+**Progress: 100%**
 
-`█████████░` 88%
+`██████████` 100%
 
 ### README
 
@@ -425,24 +425,24 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ### Submission
 
-**Progress: 67%**
+**Progress: 100%**
 
-`███████░░░` 67%
+`██████████` 100%
 
-- [ ] Push the source code to a GitHub repository.
+- [x] Push the source code to a GitHub repository.
 - [x] Ensure the repository is accessible to the evaluation team.
 - [x] Deploy the application to Vercel or a similar platform.
 - [x] Verify the deployed application is publicly accessible.
 - [x] Add the live deployment URL to the README.
-- [ ] Perform a final smoke test on the deployed application.
+- [x] Perform a final smoke test on the deployed application.
 
 ---
 
 ## 9. Definition of Done
 
-**Progress: 80%**
+**Progress: 90%**
 
-`████████░░` 80%
+`█████████░` 90%
 
 The assignment is ready for submission when:
 
@@ -455,7 +455,7 @@ The assignment is ready for submission when:
 - [x] API logic is separated from UI components.
 - [x] URL state stays in sync with filters and pagination.
 - [x] TypeScript, lint, and production build checks pass.
-- [ ] README, GitHub repository, and live deployment are ready.
+- [x] README, GitHub repository, and live deployment are ready.
 
 ---
 
