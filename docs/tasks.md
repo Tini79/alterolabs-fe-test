@@ -2,9 +2,9 @@
 
 ## Overall Progress
 
-**99% Completed**
+**100% Completed**
 
-`██████████` 99%
+`██████████` 100%
 
 > Progress is calculated from completed checkboxes `[x]` divided by all checkboxes `[x] + [ ]`. Update the progress percentages whenever task statuses change.
 
@@ -247,9 +247,9 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ## 4. Frontend Development
 
-**Progress: 93%**
+**Progress: 100%**
 
-`█████████░` 93%
+`██████████` 100%
 
 ### 4.1 Reusable UI components
 
@@ -391,12 +391,12 @@ Keep API modules server-only if they are intended to be called only by Server Co
 - [x] Test direct visits to a product detail URL.
 - [x] Test invalid product IDs.
 - [x] Test loading and empty states.
-- [ ] Test API failure/error messages and retry behavior.
+- [x] Test API failure/error messages and retry behavior.
 - [x] Test browser refresh, back, and forward navigation with URL filters.
 - [x] Check responsive behavior on mobile, tablet, and desktop.
 - [x] Check the browser console for runtime errors and avoidable warnings.
 
-> Manual browser checks are marked complete based on the user's report; the API failure/retry test remains pending.
+> Manual browser checks are marked complete based on the user's report.
 
 ---
 
@@ -440,9 +440,9 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ## 9. Definition of Done
 
-**Progress: 90%**
+**Progress: 100%**
 
-`█████████░` 90%
+`██████████` 100%
 
 The assignment is ready for submission when:
 
