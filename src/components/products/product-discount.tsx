@@ -8,7 +8,7 @@ export function ProductDiscount({
   }
 
   return (
-    <span className="shrink-0 rounded-full bg-red-100 px-2 py-1 text-[10px] font-semibold text-red-600">
+    <span className="shrink-0 rounded-full bg-sale-background px-2 py-1 text-xs font-semibold text-sale">
       {Math.round(discountPercentage)}% OFF
     </span>
   );

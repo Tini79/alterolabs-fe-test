@@ -23,6 +23,8 @@ The application is intended to:
 ## Implemented features
 
 - Responsive product grid, category filter, and pagination.
+- Category selection uses a dropdown because the API returns many categories;
+  showing every category as a pill would overcrowd the filter area.
 - Product cards with image, category, rating, and discounted/original
   prices.
 - Search modal that opens from the header search control. Pressing Enter
@@ -32,6 +34,12 @@ The application is intended to:
   pricing, rating, stock information, and product description.
 - Loading skeletons for the catalog and product detail pages.
 - Mobile navigation and accessible controls for the main interactions.
+- The root URL `/` redirects to `/products`.
+
+## Live deployment
+
+The application is deployed at
+[https://alterolabs-fe-test.vercel.app](https://alterolabs-fe-test.vercel.app).
 
 ## Tech stack
 
@@ -94,12 +102,14 @@ There is no dedicated automated test script configured yet. See
 ```text
 src/
 ├── app/
-│   ├── api/products/        # Same-origin API route for interactive filters
+│   ├── api/products/        # Same-origin API endpoint
 │   ├── products/
-│   │   ├── [id]/            # Product detail route and loading UI
-│   │   └── page.tsx         # Search results route
-│   ├── page.tsx             # Initial product listing
-│   └── layout.tsx           # Root layout and shared header
+│   │   ├── [id]/            # Product detail route, loading, and not-found UI
+│   │   └── page.tsx         # Product listing and search results
+│   ├── layout.tsx           # Root layout and shared header
+│   ├── loading.tsx          # Catalog loading UI
+│   ├── error.tsx
+│   └── not-found.tsx
 ├── components/
 │   ├── layout/site-header/  # Header, navigation, search, mobile menu
 │   ├── products/            # Product cards, filters, gallery, detail UI
@@ -116,26 +126,28 @@ src/
 - API calls are centralized in `src/lib/api/`. The API helper reads
   `DUMMYJSON_BASE_URL`, handles HTTP/network/JSON errors, and uses
   `cache: "no-store"` so product data is requested fresh.
-- The `/api/products` route provides a same-origin endpoint for
-  client-driven category filtering and pagination.
 - Product listing and detail data are fetched in Server Components.
-  Category filtering and pagination use local client state; no global
-  state library is used.
-- Search is submitted from the modal and represented in the URL as the
-  `search` query parameter.
+  Search, category, and pagination state are represented in URL parameters;
+  only temporary input drafts and UI interaction state stay in React state.
+  No global state library is used.
+- Search is submitted from the modal. Search, category, and page parameters
+  survive refresh and browser back/forward navigation. Applying a category
+  clears search, and submitting a search clears category; both reset the page
+  to 1. Submitting the current query again does not trigger another navigation,
+  and search results include a clear action.
+- The `/api/products` route remains available as a same-origin endpoint, but
+  the listing UI fetches through the Server Component data layer.
 - DummyJSON's `price` is treated as the original price. The displayed
   sale price is calculated from `discountPercentage`.
 
 ## Known limitations
 
-- Category and page selections are not synchronized to URL parameters;
-  refreshing or using browser back/forward does not restore those
-  selections.
-- Search results request up to 100 products and do not yet have their
-  own pagination or an explicit clear-search action.
+- API failure and retry behavior still needs a manual test; see
+  [`docs/tasks.md`](docs/tasks.md).
 - The Add to Cart control is presentational; cart behavior is not
   implemented.
-- API response fields are typed at compile time but are not validated
-  against a runtime schema.
-- Manual API/UI verification and deployment remain tracked in
+- Runtime validation checks required product fields, list metadata, and
+  category slugs/names; optional product fields and category URLs are not
+  fully validated.
+- Repository submission and the final deployed smoke test are tracked in
   [`docs/tasks.md`](docs/tasks.md).

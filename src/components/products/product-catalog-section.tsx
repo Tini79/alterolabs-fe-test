@@ -1,88 +1,115 @@
-"use client"
+"use client";
 
-import type { Product, ProductCategory, ProductsResponse } from "@/types/product";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import type { Product, ProductCategory } from "@/types/product";
 import { CategoryFilter } from "./category-filter";
 import { ProductCard } from "./product-card";
 import { ProductPagination } from "./product-pagination";
-import { useState } from "react";
 
-const PAGE_SIZE = 16;
+const PAGE_SIZE = 20;
 
 export function ProductCatalogSection({
   products,
   categories,
   total,
+  page,
+  category,
+  search,
 }: {
   products: Product[];
   categories: ProductCategory[];
   total: number;
+  page: number;
+  category: string;
+  search: string;
 }) {
-  const [currentProducts, setCurrentProducts] = useState<Product[]>(products);
-  const [totalProducts, setTotalProducts] = useState(total);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [activeCategory, setActiveCategory] = useState("");
-  const [filterError, setFilterError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  async function loadProducts(category: string, page: number) {
-    if (isLoading) {
+  function navigateWith(params: URLSearchParams) {
+    const query = params.toString();
+    router.push(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }
+
+  function applyCategory(nextCategory: string) {
+    const currentPage = searchParams.get("page") ?? "1";
+    const currentCategory = searchParams.get("category") ?? "";
+
+    if (
+      currentCategory === nextCategory &&
+      !searchParams.get("search") &&
+      currentPage === "1"
+    ) {
       return;
     }
 
-    setFilterError(null);
-    setIsLoading(true);
+    const params = new URLSearchParams(searchParams.toString());
 
-    try {
-      const params = new URLSearchParams();
-      if (category) {
-        params.set("category", category);
-      }
-      params.set("limit", String(PAGE_SIZE));
-      params.set("skip", String((page - 1) * PAGE_SIZE));
-
-      const response = await fetch(`/api/products?${params.toString()}`, {
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        const error = (await response.json()) as { message?: string };
-        throw new Error(error.message ?? "Could not load products.");
-      }
-
-      const result = (await response.json()) as ProductsResponse;
-      setCurrentProducts(result.products);
-      setTotalProducts(result.total);
-      setCurrentPage(page);
-      setActiveCategory(category);
-    } catch (error) {
-      setFilterError(
-        error instanceof Error ? error.message : "Could not load products.",
-      );
-    } finally {
-      setIsLoading(false);
+    params.delete("search");
+    if (nextCategory) {
+      params.set("category", nextCategory);
+    } else {
+      params.delete("category");
     }
+    params.set("page", "1");
+
+    navigateWith(params);
   }
 
-  const totalPages = Math.ceil(totalProducts / PAGE_SIZE);
+  function clearSearch() {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("search");
+    params.set("page", "1");
+    navigateWith(params);
+  }
+
+  function changePage(nextPage: number) {
+    if (nextPage === page) {
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", String(nextPage));
+    navigateWith(params);
+  }
+
+  const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
     <>
       <CategoryFilter
+        key={`${search}:${category}:${page}`}
         categories={categories}
-        onClickButton={(category) => loadProducts(category, 1)}
-        disabled={isLoading}
+        selectedCategory={category}
+        onClickButton={applyCategory}
       />
-      {filterError ? <p role="alert">{filterError}</p> : null}
-      <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {currentProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      {search ? (
+        <button
+          type="button"
+          onClick={clearSearch}
+          className="mb-4 rounded underline underline-offset-2"
+        >
+          Clear search
+        </button>
+      ) : null}
+      {products.length > 0 ? (
+        <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <p role="status" className="text-slate">
+          {search
+            ? `No products found for "${search}".`
+            : "No products found for this selection."}
+        </p>
+      )}
       <ProductPagination
-        currentPage={currentPage}
+        currentPage={page}
         totalPages={totalPages}
-        disabled={isLoading}
-        onPageChange={(page) => loadProducts(activeCategory, page)}
+        onPageChange={changePage}
       />
     </>
   );

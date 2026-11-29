@@ -1,34 +1,28 @@
 "use client"
 
-import { ProductCategory } from "@/types/product";
+import type { ProductCategory } from "@/types/product";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { ChangeEvent, useState } from "react";
 
 export function SelectFilter({
   categories,
+  value,
   onSelectCategory,
   disabled = false,
 }: {
   categories: ProductCategory[],
+  value: string,
   onSelectCategory: (selectedValue: string) => void,
   disabled?: boolean,
 }) {
-  const [activeCategory, setActiveCategory] = useState<string>("");
-
-  function onChangeCategory(e: ChangeEvent<HTMLSelectElement>) {
-    setActiveCategory(e.target.value);
-    onSelectCategory(e.target.value);
-  }
-
   return (
     <>
       <div className="relative w-full min-[512px]:w-fit">
         <select
           id="category"
           name="category"
-          value={activeCategory}
-          onChange={onChangeCategory}
+          value={value}
+          onChange={(event) => onSelectCategory(event.currentTarget.value)}
           disabled={disabled}
           className="min-h-10 w-full min-[512px]:min-w-48 appearance-none rounded-full bg-porcelain px-4 pr-10 text-sm font-medium text-obsidian disabled:cursor-not-allowed disabled:opacity-50"
         >

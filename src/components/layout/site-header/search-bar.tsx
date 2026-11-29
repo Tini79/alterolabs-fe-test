@@ -36,8 +36,21 @@ export function SearchBar({ onToggleSidebar }: { onToggleSidebar: (toggleState: 
 
     if (!searchTerm) return;
 
+    const params = new URLSearchParams(window.location.search);
+    const alreadyShowingQuery =
+      window.location.pathname === "/products" &&
+      params.get("search") === searchTerm &&
+      !params.get("category") &&
+      (params.get("page") ?? "1") === "1";
+
     setIsOpen(false);
-    router.push(`/products?search=${encodeURIComponent(searchTerm)}`);
+    if (alreadyShowingQuery) return;
+
+    params.delete("category");
+    params.set("search", searchTerm);
+    params.set("page", "1");
+
+    router.push(`/products?${params.toString()}`);
   }
 
   return (

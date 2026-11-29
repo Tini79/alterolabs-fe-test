@@ -30,10 +30,19 @@ export default async function ProductPage({
     throw error;
   }
 
-  const images = product.images?.length
-    ? product.images
-    : product.thumbnail
-      ? [product.thumbnail]
+  const safeProduct = {
+    ...product,
+    title: product.title ?? "Untitled Product",
+    description: product.description ?? "",
+    category: product.category ?? "Uncategorized",
+    price: product.price ?? 0,
+    brand: product.brand ?? "Unbranded",
+  };
+
+  const images = safeProduct.images?.length
+    ? safeProduct.images
+    : safeProduct.thumbnail
+      ? [safeProduct.thumbnail]
       : [];
 
   return (
@@ -47,10 +56,10 @@ export default async function ProductPage({
         </Link>
       </div>
       <div className="grid gap-8 md:grid-cols-2 md:gap-10">
-        <ProductImageGallery title={product.title} images={images} />
-        <ProductPurchasePanel product={product} />
+        <ProductImageGallery title={safeProduct.title} images={images} />
+        <ProductPurchasePanel product={safeProduct} />
       </div>
-      <ProductDetails product={product} />
+      <ProductDetails product={safeProduct} />
     </main>
   );
 }

@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   const searchParams = new URL(request.url).searchParams;
   const category = searchParams.get("category");
   const query = searchParams.get("search");
-  const limit = Number(searchParams.get("limit") ?? 16);
+  const limit = Number(searchParams.get("limit") ?? 20);
   const skip = Number(searchParams.get("skip") ?? 0);
 
   if (

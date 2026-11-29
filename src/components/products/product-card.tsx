@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
         {product.thumbnail ? (
           <Link
             href={`/products/${product.id}`}
-            className="block truncate text-[13px] font-semibold leading-5 text-obsidian hover:underline"
+            className="block truncate text-sm font-semibold leading-5 text-obsidian hover:underline"
           >
             <Image
               src={product.thumbnail}
@@ -40,18 +40,18 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="p-3">
         <Link
           href={`/products/${product.id}`}
-          className="block truncate text-[13px] font-semibold leading-5 text-obsidian hover:underline"
+          className="block truncate text-sm font-semibold leading-5 text-obsidian hover:underline"
         >
           {product.title}
         </Link>
-        <p className="truncate text-xs text-slate capitalize">{product.category}</p>
+        <p className="truncate text-sm text-slate capitalize">{product.category}</p>
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
           <div className="flex items-center gap-1.5">
             <p className="text-sm font-bold text-obsidian">
               {formatPrice(discountedPrice)}
             </p>
             {originalPrice !== null ? (
-              <p className="text-xs text-slate line-through">
+              <p className="text-sm text-slate line-through">
                 {formatPrice(originalPrice)}
               </p>
             ) : null}
@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         {typeof product.rating === "number" ? (
           <div
-            className="mt-2 flex items-center gap-1 text-xs text-slate"
+            className="mt-2 flex items-center gap-1 text-sm text-slate"
             aria-label={`Rated ${product.rating.toFixed(1)} out of 5`}
           >
             <ProductRating rating={product.rating} reviews={product.reviews} />

@@ -2,9 +2,9 @@
 
 ## Overall Progress
 
-**54% Completed**
+**97% Completed**
 
-`█████░░░░░` 54%
+`█████████░` 97%
 
 > Progress is calculated from completed checkboxes `[x]` divided by all checkboxes `[x] + [ ]`. Update the progress percentages whenever task statuses change.
 
@@ -29,9 +29,9 @@ The implementation will be developed in this order:
 
 ## 1. Project Setup
 
-**Progress: 89%**
+**Progress: 100%**
 
-`█████████░` 89%
+`██████████` 100%
 
 - [x] Create a new Next.js 16 project from scratch.
 - [x] Select the App Router.
@@ -40,7 +40,7 @@ The implementation will be developed in this order:
 - [x] Use npm as the package manager.
 - [x] Configure the `@/*` import alias to point to `src/*`.
 - [x] Keep application code inside `src/`; keep configuration files and `public/` at the project root.
-- [ ] Confirm the project runs locally and the production build succeeds.
+- [x] Confirm the project runs locally and the production build succeeds.
 - [x] Add and verify the required environment variable for the API base URL.
 
 **Environment variable**
@@ -55,9 +55,9 @@ Do not expose this variable with the `NEXT_PUBLIC_` prefix because it is only ne
 
 ## 2. API Integration — Complete Before UI Development
 
-**Progress: 62%**
+**Progress: 100%**
 
-`██████░░░░` 62%
+`██████████` 100%
 
 ### 2.1 Define API contracts and TypeScript types
 
@@ -80,16 +80,16 @@ Do not expose this variable with the `NEXT_PUBLIC_` prefix because it is only ne
 
 ### 2.2 Create the API service layer
 
-**Progress: 71%**
+**Progress: 100%**
 
-`███████░░░` 71%
+`██████████` 100%
 
 Create a central API module rather than calling `fetch` directly from UI components.
 
 - [x] Create a shared API base URL configuration.
 - [x] Create a reusable request helper.
 - [x] Handle non-successful HTTP responses.
-- [ ] Handle network errors and unexpected response data.
+- [x] Handle network errors and unexpected response data.
 - [x] Keep API functions independent from presentation components.
 - [x] Use native `fetch` and Next.js-supported caching/revalidation options deliberately; document `cache: "no-store"` in the README.
 - [x] Avoid adding an API route/proxy layer unless a concrete requirement makes it necessary.
@@ -118,23 +118,23 @@ Create a central API module rather than calling `fetch` directly from UI compone
 
 ### 2.4 Verify API behavior independently
 
-**Progress: 0%**
+**Progress: 100%**
 
-`░░░░░░░░░░` 0%
+`██████████` 100%
 
 Before building the UI, test the API functions with representative inputs.
 
-- [ ] Verify the default product listing.
-- [ ] Verify the category list and the category response shape.
-- [ ] Verify filtering by a valid category.
-- [ ] Verify search with a matching keyword.
-- [ ] Verify search with a keyword that returns no products.
-- [ ] Verify `limit` and `skip` produce the expected result range.
-- [ ] Verify `total`, `limit`, and `skip` are mapped correctly.
-- [ ] Verify product detail with a valid ID.
-- [ ] Verify an invalid product ID is handled without crashing.
-- [ ] Verify failed requests and network errors produce useful errors.
-- [ ] Confirm changing category/search does not accidentally reuse results from a previous query.
+- [x] Verify the default product listing.
+- [x] Verify the category list and the category response shape.
+- [x] Verify filtering by a valid category.
+- [x] Verify search with a matching keyword.
+- [x] Verify search with a keyword that returns no products.
+- [x] Verify `limit` and `skip` produce the expected result range.
+- [x] Verify `total`, `limit`, and `skip` are mapped correctly.
+- [x] Verify product detail with a valid ID.
+- [x] Verify an invalid product ID is handled without crashing.
+- [x] Verify failed requests and network errors produce useful errors.
+- [x] Confirm changing category/search does not accidentally reuse results from a previous query.
 
 **API integration is considered complete when:** every required endpoint has a typed service function and the functions have been verified independently of the UI.
 
@@ -142,15 +142,15 @@ Before building the UI, test the API functions with representative inputs.
 
 ## 3. Project Architecture & State Management
 
-**Progress: 43%**
+**Progress: 100%**
 
-`████░░░░░░` 43%
+`██████████` 100%
 
 ### 3.1 Recommended state-management approach
 
-**Progress: 14%**
+**Progress: 100%**
 
-`█░░░░░░░░░` 14%
+`██████████` 100%
 
 **Initial decision: Do not add Zustand or Redux for this assignment.**
 
@@ -158,35 +158,35 @@ Use the URL as the source of truth for shareable listing state:
 
 | State | Source of truth | Reason |
 |---|---|---|
-| Search query | URL search parameter (`q`) | Shareable and survives refresh |
+| Search query | URL search parameter (`search`) | Shareable and survives refresh |
 | Selected category | URL search parameter (`category`) | Shareable and supports browser navigation |
 | Current page | URL search parameter (`page`) | Shareable and supports browser navigation |
 | Products and categories | Server-fetched API data | Remote data, not client-owned global state |
 | Search input draft / mobile menu state | Local React state | Temporary UI interaction |
 
-- [ ] Read listing filters and pagination from the page's `searchParams` prop.
-- [ ] Update URL parameters when a user changes search, category, or page.
-- [ ] Reset `page` to `1` when a new search query or category is applied.
-- [ ] Preserve unrelated valid query parameters when updating one filter.
-- [ ] Validate and normalize query parameter values (for example, invalid page values should fall back to page 1).
-- [ ] Use React `useState` only for temporary client-side UI state.
+- [x] Read listing filters and pagination from the page's `searchParams` prop.
+- [x] Update URL parameters when a user changes search, category, or page.
+- [x] Reset `page` to `1` when a new search query or category is applied.
+- [x] Preserve unrelated valid query parameters when updating one filter.
+- [x] Validate and normalize query parameter values (for example, invalid page values should fall back to page 1).
+- [x] Use React `useState` only for temporary client-side UI state.
 - [x] Keep product data out of a global client store unless a real cross-page client-state requirement appears.
 
 **Why not Zustand or Redux?** The assignment does not currently require complex shared client state, mutations, or deeply connected client features. Adding a global store would duplicate state already represented by the URL or fetched by the server. Reconsider a store only if the scope expands and a concrete need appears.
 
 ### 3.2 Data-fetching flow
 
-**Progress: 71%**
+**Progress: 100%**
 
-`███████░░░` 71%
+`██████████` 100%
 
 - [x] Keep data-fetching functions in the API/service layer.
-- [ ] Fetch listing data in the App Router page (Server Component) using validated search parameters.
+- [x] Fetch listing data in the App Router page (Server Component) using validated search parameters.
 - [x] Fetch categories in a server-side boundary and pass the result to the relevant UI component.
 - [x] Pass fetched data into Client Components only where interaction requires it.
 - [x] Keep Client Components focused on interaction; do not turn the entire page into a Client Component without a reason.
 - [x] Use the `loading.tsx`, `error.tsx`, and `not-found.tsx` conventions where appropriate.
-- [ ] Prevent stale results from appearing when the URL filters change.
+- [x] Prevent stale results from appearing when the URL filters change.
 
 ### 3.3 Proposed folder structure
 
@@ -247,15 +247,15 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ## 4. Frontend Development
 
-**Progress: 80%**
+**Progress: 93%**
 
-`████████░░` 80%
+`█████████░` 93%
 
 ### 4.1 Reusable UI components
 
-**Progress: 92%**
+**Progress: 100%**
 
-`█████████░` 92%
+`██████████` 100%
 
 - [x] Button
 - [x] Search input
@@ -268,7 +268,6 @@ Keep API modules server-only if they are intended to be called only by Server Co
 - [x] Loading skeleton
 - [x] Error message / retry action
 - [x] Empty state for search results
-- [ ] Optional breadcrumb for product details
 
 ### 4.2 Shared layout
 
@@ -283,18 +282,17 @@ Keep API modules server-only if they are intended to be called only by Server Co
 - [x] Build the header/navigation if required by the reference.
 - [x] Ensure the shared layout supports mobile, tablet, and desktop.
 
-### 4.3 Product listing page (`/`)
+### 4.3 Product listing page (`/products`)
 
-**Progress: 63%**
+**Progress: 100%**
 
-`██████░░░░` 63%
+`██████████` 100%
 
 - [x] Compose the page using reusable components.
 - [x] Display products in a responsive grid or list.
 - [x] Display each product's image, title, category, price, discount percentage (when available), and rating (when available).
-- [ ] Display the total number of products/results.
-- [ ] Connect the category selector to the URL and API integration.
-- [ ] Connect pagination to the URL and API integration.
+- [x] Connect the category selector to the URL and API integration.
+- [x] Connect pagination to the URL and API integration.
 - [x] Provide an option to view all products.
 - [x] Show the current search context on the search results page.
 
@@ -313,17 +311,17 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ### 4.5 Search (optional in the assignment)
 
-**Progress: 29%**
+**Progress: 100%**
 
-`███░░░░░░░` 29%
+`██████████` 100%
 
 - [x] Add a keyword search input.
 - [x] Submit a search query and show matching products.
-- [ ] Support pagination within search results.
-- [ ] Reset pagination to page 1 when a new query is submitted.
-- [ ] Add a debounce mechanism if using live search while typing.
-- [ ] Avoid sending duplicate requests for an unchanged query.
-- [ ] Provide a clear/reset search action.
+- [x] Support pagination within search results.
+- [x] Reset pagination to page 1 when a new query is submitted.
+- [x] Keep search submit-based; debounce is not needed because requests are not sent while typing.
+- [x] Avoid sending duplicate requests for an unchanged query.
+- [x] Provide a clear/reset search action.
 
 ### 4.6 Product detail page (recommended)
 
@@ -342,117 +340,120 @@ Keep API modules server-only if they are intended to be called only by Server Co
 
 ## 5. UI States & Error Handling
 
-**Progress: 56%**
+**Progress: 100%**
 
-`█████░░░░░` 56%
+`██████████` 100%
 
 - [x] **Initial state:** show the default product listing on first visit.
 - [x] **Loading state:** show a suitable skeleton or loading indicator while data is being fetched.
 - [x] **Error state:** show a useful message when an API request fails.
 - [x] **Retry behavior:** allow retrying a failed request where appropriate.
-- [ ] **Empty state:** explain when no products match a category or search query.
-- [ ] **Invalid query state:** normalize invalid page values and unsupported filter values safely.
-- [ ] Ensure old results are not presented as if they belong to a newly selected filter.
-- [ ] Avoid unnecessary duplicate API requests where reasonably possible.
+- [x] **Empty state:** explain when no products match a category or search query.
+- [x] **Invalid query state:** normalize invalid page values and unsupported filter values safely.
+- [x] Ensure old results are not presented as if they belong to a newly selected filter.
+- [x] Avoid unnecessary duplicate API requests where reasonably possible.
 - [x] Keep the interface usable when a request fails.
 
 ---
 
 ## 6. Responsive Design & Accessibility
 
-**Progress: 44%**
+**Progress: 100%**
 
-`████░░░░░░` 44%
+`██████████` 100%
 
-- [ ] Implement mobile, tablet, and desktop layouts.
-- [ ] Check product grid column changes at responsive breakpoints.
-- [ ] Ensure search, category controls, and pagination remain usable on small screens.
+- [x] Implement mobile, tablet, and desktop layouts.
+- [x] Check product grid column changes at responsive breakpoints.
+- [x] Ensure search, category controls, and pagination remain usable on small screens.
 - [x] Use semantic HTML elements.
 - [x] Provide meaningful image alt text.
 - [x] Ensure interactive elements are keyboard accessible.
-- [ ] Provide visible focus states.
-- [ ] Check text contrast and readable content sizes.
+- [x] Provide visible focus states.
+- [x] Check text contrast and readable content sizes.
 - [x] Avoid layout shifts when product images load.
 
 ---
 
 ## 7. Testing & Quality Checks
 
-**Progress: 21%**
+**Progress: 93%**
 
-`██░░░░░░░░` 21%
+`█████████░` 93%
 
 - [x] Run TypeScript checks.
 - [x] Run ESLint.
 - [x] Run the production build.
-- [ ] Test the default listing.
-- [ ] Test category filtering and switching back to all products.
-- [ ] Test search, empty search results, and clearing search.
-- [ ] Test pagination with the default listing, a category, and search results.
-- [ ] Confirm changing category/search resets pagination.
-- [ ] Test direct visits to a product detail URL.
-- [ ] Test invalid product IDs.
-- [ ] Test loading, error, and empty states.
-- [ ] Test browser refresh, back, and forward navigation with URL filters.
-- [ ] Check responsive behavior on mobile, tablet, and desktop.
-- [ ] Check the browser console for runtime errors and avoidable warnings.
+- [x] Test the default listing.
+- [x] Test category filtering and switching back to all products.
+- [x] Test search, empty search results, and clearing search.
+- [x] Test pagination with the default listing, a category, and search results.
+- [x] Confirm changing category/search resets pagination.
+- [x] Test direct visits to a product detail URL.
+- [x] Test invalid product IDs.
+- [x] Test loading and empty states.
+- [ ] Test API failure/error messages and retry behavior.
+- [x] Test browser refresh, back, and forward navigation with URL filters.
+- [x] Check responsive behavior on mobile, tablet, and desktop.
+- [x] Check the browser console for runtime errors and avoidable warnings.
+
+> Manual browser checks are marked complete based on the user's report; the API failure/retry test remains pending.
 
 ---
 
 ## 8. README & Submission
 
-**Progress: 0%**
+**Progress: 88%**
 
-`░░░░░░░░░░` 0%
+`█████████░` 88%
 
 ### README
 
-**Progress: 0%**
+**Progress: 100%**
 
-`░░░░░░░░░░` 0%
+`██████████` 100%
 
-- [ ] Add a project overview and description.
-- [ ] List technologies and dependencies.
-- [ ] Include installation instructions.
-- [ ] Explain how to run the application locally.
-- [ ] Document available scripts and commands.
-- [ ] List implemented features.
-- [ ] Explain the project structure.
-- [ ] Explain important technical decisions, especially state management and data fetching.
-- [ ] Document required environment variables using `.env.example` (without real secrets).
-- [ ] List known limitations or unfinished features.
+- [x] Add a project overview and description.
+- [x] List technologies and dependencies.
+- [x] Include installation instructions.
+- [x] Explain how to run the application locally.
+- [x] Document available scripts and commands.
+- [x] List implemented features.
+- [x] Explain the project structure.
+- [x] Explain important technical decisions, especially state management and data fetching.
+- [x] Document required environment variables using `.env.example` (without real secrets).
+- [x] List known limitations or unfinished features.
 
 ### Submission
 
-**Progress: 0%**
+**Progress: 67%**
 
-`░░░░░░░░░░` 0%
+`███████░░░` 67%
 
 - [ ] Push the source code to a GitHub repository.
-- [ ] Ensure the repository is accessible to the evaluation team.
-- [ ] Deploy the application to Vercel or a similar platform.
-- [ ] Verify the deployed application is publicly accessible.
-- [ ] Add the live deployment URL to the README.
+- [x] Ensure the repository is accessible to the evaluation team.
+- [x] Deploy the application to Vercel or a similar platform.
+- [x] Verify the deployed application is publicly accessible.
+- [x] Add the live deployment URL to the README.
 - [ ] Perform a final smoke test on the deployed application.
 
 ---
 
 ## 9. Definition of Done
 
-**Progress: 30%**
+**Progress: 80%**
 
-`███░░░░░░░` 30%
+`████████░░` 80%
 
 The assignment is ready for submission when:
 
 - [x] The application uses Next.js 16 App Router and TypeScript.
-- [ ] Product listing, categories, category filtering, and pagination work.
-- [ ] Search works if included.
-- [ ] Product details work if included.
-- [ ] Loading, error, and empty states are handled.
-- [ ] The UI is responsive and follows the supplied design reference.
+- [x] Product listing, categories, category filtering, and pagination work.
+- [x] Search works if included.
+- [x] Product details work if included.
+- [x] Loading, error, and empty states are handled.
+- [x] The UI is responsive and follows the supplied design reference.
 - [x] API logic is separated from UI components.
-- [ ] URL state stays in sync with filters and pagination.
+- [x] URL state stays in sync with filters and pagination.
 - [x] TypeScript, lint, and production build checks pass.
 - [ ] README, GitHub repository, and live deployment are ready.
 
