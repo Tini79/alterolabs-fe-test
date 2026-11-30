@@ -1,4 +1,4 @@
-import { ApiRequestError, apiRequest } from "../helpers/client";
+import { ApiRequestError, apiRequest } from "./helpers/client";
 import type { Product, ProductsResponse } from "@/types/product";
 
 interface ProductListParams {

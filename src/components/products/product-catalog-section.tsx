@@ -88,7 +88,7 @@ export function ProductCatalogSection({
         <button
           type="button"
           onClick={clearSearch}
-          className="mb-4 rounded underline underline-offset-2"
+          className="mb-4 rounded underline underline-offset-2 cursor-pointer"
         >
           Clear search
         </button>

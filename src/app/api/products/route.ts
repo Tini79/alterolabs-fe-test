@@ -3,7 +3,7 @@ import {
   getProducts,
   getProductsByCategory,
   searchProducts,
-} from "@/lib/api/products/products";
+} from "@/lib/api/products";
 
 export async function GET(request: Request) {
   const searchParams = new URL(request.url).searchParams;

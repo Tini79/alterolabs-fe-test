@@ -3,7 +3,7 @@ import { ProductDetails } from "@/components/products/product-details";
 import { ProductImageGallery } from "@/components/products/product-image-gallery";
 import { ProductPurchasePanel } from "@/components/products/product-purchase-panel";
 import { ApiRequestError } from "@/lib/api/helpers/client";
-import { getProductById } from "@/lib/api/products/products";
+import { getProductById } from "@/lib/api/products";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";

@@ -5,7 +5,7 @@ import {
   getProducts,
   getProductsByCategory,
   searchProducts,
-} from "@/lib/api/products/products";
+} from "@/lib/api/products";
 import Loading from "../loading";
 
 type SearchParamValue = string | string[] | undefined;
